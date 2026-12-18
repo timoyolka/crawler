@@ -1,0 +1,21 @@
+import time
+
+from bs4 import Tag
+
+from crawler.crawl import crawl
+
+URL_1 ="https://books.toscrape.com/catalogue/page-1.html"
+
+URL_2 ="https://quotes.toscrape.com/"
+
+
+def parse_books(item: Tag, url: str) -> dict[] | None:
+    
+
+
+def main():
+    item_selector: str = "article.product_pod"
+    next_selector: str = "li.next a"
+    
+    with make_session() as session:
+        

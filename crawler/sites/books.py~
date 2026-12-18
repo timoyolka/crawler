@@ -1,0 +1,5 @@
+from crawler.site import SiteConfig
+
+URL = "https://books.toscrape.com/catalogue/page-1.html"
+
+RATINGS = {"One": 1, "Two": 2, "Three": 3, "Four": 4, "Five": 5}
