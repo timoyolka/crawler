@@ -1,4 +1,7 @@
 from dataclasses import replace
+from typing import Any
+
+from bs4 import Tag
 
 from crawler.crawl import crawl
 from crawler.fetch import make_session

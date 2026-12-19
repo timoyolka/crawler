@@ -1,4 +1,7 @@
+from typing import Any
+
 from urllib.parse import urljoin
+from bs4 import Tag
 
 from crawler.site_config import SiteConfig
 
