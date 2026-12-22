@@ -9,13 +9,12 @@ from crawler.site_config import SiteConfig
 URL = "https://quotes.toscrape.com/"
 
 def parse_quote(quote: Tag, page_url: str) -> dict[str, Any] | None:
-    link = quote.select_one("span.text")
-    if link is None:
+    quote_tag: Tag | None= quote.select_one("span.text")
+    if quote_tag is None:
         return None
 
-    quote_tag: Tag = quote.select_one("span.text")
-    author_tag: Tag = quote.select_one("small.author")
-    about_tag: Tag = quote.select_one("span a")
+    author_tag: Tag | None = quote.select_one("small.author")
+    about_tag: Tag | None = quote.select_one("span a")
     
     quote_text: str | None= quote_tag.get_text(strip=True).strip("“”") if quote_tag is not None else None
     author_text: str | None= author_tag.get_text(strip=True) if author_tag is not None else None

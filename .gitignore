@@ -15,3 +15,7 @@ venv/
 # Crawl output
 *.csv
 *.json
+*.xlsx
+
+#Temp files
+*.py~x
