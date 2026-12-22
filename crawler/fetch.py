@@ -8,6 +8,7 @@ from bs4 import BeautifulSoup, Tag
 HttpMethod = Literal["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"]
 RETRYABLE_STATUS = {429, 500, 502, 503, 504}
 DEFAULT_USER_AGENT = "LearningCrawler/0.1 (+mailto:timoyolka@proton.me)"
+logger = logging.getLogger(__name__)
 
 #TODO(M6): attach retry adapter
 def make_session(user_agent: str = DEFAULT_USER_AGENT) -> requests.Session:
@@ -132,7 +133,7 @@ def fetch_with_retry(
         session: The session to send the request with. Its headers, cookies
             and open connections are shared by every request made with it.
         url: The full address to request.
-        attempts: Total number of tries, including the first. Defaults to 3.
+        attempts: Total number of tries, including the first. Defaults to 3. Must be at least 1.
         method: The HTTP method. Keyword-only. Defaults to ``"GET"``.
         timeout: Maximum seconds to wait for the server, either one number
             for both connecting and reading, or a ``(connect, read)`` tuple.
@@ -146,11 +147,13 @@ def fetch_with_retry(
         declared none.
 
     Raises:
+        ValueError: ``attempts`` is less than 1.
         requests.HTTPError: The server answered with a 4xx or 5xx status.
         requests.Timeout: The server did not respond within ``timeout``.
         requests.ConnectionError: The server could not be reached.
     """
-    
+    if attempts < 1:
+        raise ValueError(f"Attempts must be at least 1. Got {attempts}.")
     
     backoff_wait: float = 1.0
     last_error = None

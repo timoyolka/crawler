@@ -12,10 +12,17 @@ def parse_quote(quote: Tag, page_url: str) -> dict[str, Any] | None:
     link = quote.select_one("span.text")
     if link is None:
         return None
+
+    quote_tag: Tag = quote.select_one("span.text")
+    author_tag: Tag = quote.select_one("small.author")
+    about_tag: Tag = quote.select_one("span a")
     
-    quote_text: str = quote.select_one("span.text").get_text(strip=True).strip("“”")
-    author: str = quote.select_one("small.author").get_text(strip=True)
-    about_url: str = urljoin(page_url, quote.select_one("span a")["href"])
+    quote_text: str | None= quote_tag.get_text(strip=True).strip("“”") if quote_tag is not None else None
+    author_text: str | None= author_tag.get_text(strip=True) if author_tag is not None else None
+    about_url: str | None = (urljoin(page_url, about_tag["href"])
+                             if about_tag is not None
+                             else None)
+    
     tags: list[Tag] = quote.select("div.tags a.tag")
 
     tags_text = []
@@ -25,7 +32,7 @@ def parse_quote(quote: Tag, page_url: str) -> dict[str, Any] | None:
 
     return {
         "quote" : quote_text,
-        "author" : author,
+        "author" : author_text,
         "about_url" : about_url,
         "tags" : ", ".join(tags_text)
     }

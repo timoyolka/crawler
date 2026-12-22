@@ -19,7 +19,7 @@ WRITERS = {
 }
 
 def save(rows: list[dict[str, Any]],
-         path: str | None,
+         path: str | Path,
          sort_by: str | None = None,
          ascending: bool = True):
     path = Path(path)
@@ -32,6 +32,7 @@ def save(rows: list[dict[str, Any]],
     if (sort_by is not None) and (sort_by in df.columns) and not (df.empty):
         df = df.sort_values(sort_by, ascending=ascending)
 
+    path.parent.mkdir(parents=True, exist_ok=True)
     WRITERS[output_format](df, path)
 
 if __name__ == "__main__":
@@ -39,7 +40,6 @@ if __name__ == "__main__":
     for name in ("check.csv", "check.xlsx", "check.json"):
         save(rows, name, sort_by="price")
     save([], "empty.csv")
-    save([], "rows.txt")
     print("ok")
     
 
