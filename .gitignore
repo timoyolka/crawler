@@ -18,4 +18,4 @@ venv/
 *.xlsx
 
 #Temp files
-*.py~x
+*.py~

@@ -4,6 +4,7 @@ from contextlib import contextmanager
 from crawler.fetch import  DEFAULT_USER_AGENT
 
 from playwright.sync_api import sync_playwright
+from bs4 import BeautifulSoup
 
 @contextmanager
 def open_browser(user_agent: str = DEFAULT_USER_AGENT) -> Iterator[Page]:
