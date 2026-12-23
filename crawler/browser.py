@@ -3,7 +3,7 @@ from contextlib import contextmanager
 
 from crawler.fetch import  DEFAULT_USER_AGENT
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, Browser, BrowserContext, Locator, Page
 from bs4 import BeautifulSoup
 
 @contextmanager
