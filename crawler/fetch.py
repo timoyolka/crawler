@@ -182,6 +182,18 @@ def fetch_with_retry(
         time.sleep(wait)
         backoff_wait *= 2
             
+def get_json(session: requests.Session,
+    url: str,
+    *,
+    method: HttpMethod = "GET",
+    timeout: float | tuple[float, float] = 10.0,
+    **kwargs: Any,) -> dict[str, Any]:
+    """
+    Fetch a URL and return its JSON body as Python data.
+    Takes the same arguments as fetch().
 
+    Raises:
+        requests.JSONDecodeError: The response body is not valid JSON.
     
-    
+    """
+    return fetch_with_retry(session, url, method=method, timeout=timeout, **kwargs).json()

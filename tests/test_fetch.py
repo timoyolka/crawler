@@ -1,9 +1,12 @@
 import time
-from crawler.fetch import make_session, get_soup, fetch, wait_politely, DEFAULT_USER_AGENT
+
+from crawler.fetch import make_session, get_soup, fetch, get_json, wait_politely, DEFAULT_USER_AGENT
 
 URL_1 ="https://books.toscrape.com/catalogue/page-1.html"
 
 URL_2 ="https://quotes.toscrape.com/"
+
+URL_API = "https://quotes.toscrape.com/api/quotes?page=1"
 
 def main():
     with make_session() as session:
@@ -28,6 +31,17 @@ def main():
         sent_agent  = response.json()["headers"]["User-Agent"]
         print(sent_agent)
         assert sent_agent == DEFAULT_USER_AGENT, sent_agent
+
+        current_time = time.monotonic()
+        url_api = URL_API
+        while url_api is not None:
+            current_time = wait_politely(current_time, 1.0)
+            json_data = get_json(session, url_api)
+            url_api = next_quotes_url(json_data, url_api)
+                                 
+                                
+        assert json_data["page"] == 10
+        
 
 
 if __name__ == "__main__":

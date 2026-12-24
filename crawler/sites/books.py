@@ -51,4 +51,4 @@ def parse_book(book: Tag, page_url: str) -> dict[str, Any] | None:
         "url" : urljoin(page_url, link["href"])
     }
 
-BOOKS = SiteConfig("Books", URL, "article.product_pod", "li.next a", parse_book)
+BOOKS = SiteConfig("Books", URL, parse_item=parse_book, item_selector="article.product_pod", next_selector="li.next a")

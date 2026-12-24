@@ -37,6 +37,14 @@ def parse_quote(quote: Tag, page_url: str) -> dict[str, Any] | None:
         "about_url" : about_url,
         "tags" : ", ".join(tags_text)
     }
+
+def next_quotes_url(data: dict[str, Any], current_url: str) -> str | None:
+    if not data["has_next"]:
+        return None
+
+    page: int = data["page"] + 1
+    next_page: str = f"?page={page}"
+    return urljoin(current_url, next_page)
     
 QUOTES = SiteConfig("quotes", URL, item_selector="div.quote", next_selector="li.next a", parse_item=parse_quote)
 

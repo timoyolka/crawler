@@ -32,7 +32,10 @@ def main():
 
         #Test with quotes to scrape
     with make_session() as session:
-        all_quotes = crawl(session, QUOTES_JS, delay=0.2)
+        all_quotes = crawl(session, QUOTES, delay=0.2)
+        assert len(all_quotes) == 100
+
+        js_quotes = crawl(session, QUOTES, delay=0.2)
         assert len(all_quotes) == 100
         
 if __name__ == "__main__":
