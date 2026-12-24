@@ -8,6 +8,8 @@ from crawler.site_config import SiteConfig
 
 URL = "https://quotes.toscrape.com/"
 
+URL_JS = "https://quotes.toscrape.com/js/"
+
 def parse_quote(quote: Tag, page_url: str) -> dict[str, Any] | None:
     quote_tag: Tag | None= quote.select_one("span.text")
     if quote_tag is None:
@@ -37,3 +39,6 @@ def parse_quote(quote: Tag, page_url: str) -> dict[str, Any] | None:
     }
     
 QUOTES = SiteConfig("quotes", URL, item_selector="div.quote", next_selector="li.next a", parse_item=parse_quote)
+
+QUOTES_JS = SiteConfig("quotes", URL_JS, item_selector="div.quote", next_selector="li.next a", parse_item=parse_quote, mode="js")
+
