@@ -6,7 +6,7 @@ from bs4 import Tag
 from crawler.crawl import crawl
 from crawler.fetch import make_session
 from crawler.sites.books import parse_book, BOOKS
-from crawler.sites.quotes import parse_quote, QUOTES, QUOTES_JS
+from crawler.sites.quotes import parse_quote, QUOTES, QUOTES_JS, QUOTES_API
     
 def main():
     limit: int = 25
@@ -37,6 +37,11 @@ def main():
 
         js_quotes = crawl(session, QUOTES_JS, delay=0.2)
         assert len(js_quotes) == 100
-        
+
+        api_quotes_limited = crawl(session, QUOTES_API, limit=5, delay=0.2)
+        assert len(api_quotes_limited) == 5
+
+        all_api_quotes = crawl(session, QUOTES_API, delay=0.2)
+        assert all_api_quotes == all_quotes
 if __name__ == "__main__":
     main()
