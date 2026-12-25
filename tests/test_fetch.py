@@ -1,6 +1,7 @@
 import time
 
 from crawler.fetch import make_session, get_soup, fetch, get_json, wait_politely, DEFAULT_USER_AGENT
+from crawler.sites.quotes import next_quotes_url
 
 URL_1 ="https://books.toscrape.com/catalogue/page-1.html"
 

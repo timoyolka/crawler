@@ -48,5 +48,5 @@ def next_quotes_url(data: dict[str, Any], current_url: str) -> str | None:
     
 QUOTES = SiteConfig("quotes", URL, item_selector="div.quote", next_selector="li.next a", parse_item=parse_quote)
 
-QUOTES_JS = SiteConfig("quotes", URL_JS, item_selector="div.quote", next_selector="li.next a", parse_item=parse_quote, mode="js")
+QUOTES_JS = SiteConfig("quotes_js", URL_JS, item_selector="div.quote", next_selector="li.next a", parse_item=parse_quote, mode="js")
 

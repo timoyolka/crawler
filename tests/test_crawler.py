@@ -35,8 +35,8 @@ def main():
         all_quotes = crawl(session, QUOTES, delay=0.2)
         assert len(all_quotes) == 100
 
-        js_quotes = crawl(session, QUOTES, delay=0.2)
-        assert len(all_quotes) == 100
+        js_quotes = crawl(session, QUOTES_JS, delay=0.2)
+        assert len(js_quotes) == 100
         
 if __name__ == "__main__":
     main()
