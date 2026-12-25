@@ -1,6 +1,7 @@
 from collections.abc import Callable    #Standard Library
 from urllib.parse import urljoin
 from functools import partial
+from typing import Any
 
 import requests         #Third Party
 
